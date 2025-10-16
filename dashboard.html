@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Live Insights</title>
+
+    <!-- Importa o CSS principal do Bootstrap 5 (sistema de grid, utilitários, componentes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Importa os ícones do Bootstrap Icons (biblioteca com +1400 ícones em SVG) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Espaço para a navbar fixa (evita sobreposição do conteúdo) */
+        body {
+            padding-top: 70px;
+        }
+
+        /* Cartões de estatísticas com borda lateral e efeito hover */
+        .stat-card {
+            border-left: 4px solid;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* Efeito de pulsar para o selo "AO VIVO" */
+        .live-badge {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+
+<!-- bg-light aplica um fundo cinza-claro padrão do Bootstrap -->
+
+<body class="bg-light">
+
+    <!-- NAVBAR FIXA -->
+    <!-- Classes principais:
+         - navbar: ativa o componente de navegação
+         - navbar-expand-lg: barra expansível (collapse em telas pequenas)
+         - navbar-dark bg-dark: tema escuro -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid"><!-- Container fluido ocupa 100% da largura -->
+
+            <!-- Marca da aplicação -->
+            <a class="navbar-brand" href="index-bootstrap.html">
+                <!-- Ícone de câmera (Bootstrap Icons) -->
+                <i class="bi bi-camera-video-fill"></i> Live Insights
+            </a>
+
+            <!-- Botão que mostra o menu em telas pequenas -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu de navegação com collapse controlado pelo botão -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- ms-auto = margin-start auto → empurra os itens para a direita -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- nav-item e nav-link formatam os links -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index-bootstrap.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-live.html">Nova Live</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <!-- container-fluid usa toda a largura da tela -->
+    <div class="container-fluid">
+
+        <!-- HEADER DA PÁGINA -->
+        <div class="row mb-4"><!-- row cria linha do grid -->
+            <div class="col-12"><!-- col-12 ocupa largura total -->
+                <!-- d-flex + justify-content-between + align-items-center:
+                     Usa Flexbox para espaçar elementos e centralizar verticalmente -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h2">Dashboard de Lives</h1>
+                        <p class="text-muted">Gerencie todas as suas transmissões</p>
+                    </div>
+                    <!-- Botão com ícone (btn + btn-primary) -->
+                    <a href="cadastro-live.html" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Nova Live
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABELA DE LIVES -->
+        <div class="row">
+            <div class="col-12">
+                <!-- card é um container visual com sombra leve -->
+                <div class="card shadow-sm">
+
+                    <!-- Cabeçalho do card -->
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Suas Lives</h5>
+
+                            <!-- input-group junta ícone e campo de busca -->
+                            <div class="input-group" style="max-width: 300px;">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Buscar lives...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Corpo do card com tabela -->
+                    <div class="card-body p-0"><!-- p-0 remove padding -->
+                        <div class="table-responsive"><!-- torna a tabela rolável em telas pequenas -->
+                            <table class="table table-hover table-striped mb-0">
+                                <!-- table-hover: destaca linha ao passar o mouse
+                                     table-striped: alterna cores nas linhas -->
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Título</th>
+                                        <th>Comentários</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Exemplo de linhas da tabela -->
+
+                                    <!-- Live ao vivo -->
+                                    <tr>
+                                        <td>
+                                            <!-- badge = selo colorido -->
+                                            <span class="badge bg-danger rounded-pill live-badge">
+                                                <i class="bi bi-circle-fill"></i> AO VIVO
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>Tutorial de Bootstrap 5</strong><br>
+                                            <small class="text-muted">Aprendendo componentes</small>
+                                        </td>
+                                        <td>
+                                            <!-- Ícone + texto colorido -->
+                                            <i class="bi bi-chat-fill text-success"></i> 1.2K
+                                        </td>
+                                        <td>
+                                            <!-- btn-group agrupa botões pequenos -->
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="live.html" class="btn btn-outline-primary">
+                                                    <i class="bi bi-eye"></i> Ver
+                                                </a>
+                                                <button class="btn btn-outline-danger">
+                                                    <i class="bi bi-stop-circle"></i> Parar
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <td>
+                                        <span class="badge bg-danger rounded-pill live-badge">
+                                            <i class="bi bi-circle-fill"></i> AO VIVO
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>Tutorial de HTML</strong><br>
+                                        <small class="text-muted">Tabelas e elementos</small>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-chat-fill text-success"></i> 1.6K
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="live.html" class="btn btn-outline-primary">
+                                                <i class="bi bi-eye"></i> Ver
+                                            </a>
+                                            <button class="btn btn-outline-danger">
+                                                <i class="bi bi-stop-circle"></i> Parar
+                                            </button>
+                                        </div>
+                                    </td>
+                                    </tr>
+
+                                    <!-- Live 2 -->
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-danger rounded-pill live-badge">
+                                                <i class="bi bi-circle-fill"></i> AO VIVO
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>JavaScript Avançado</strong><br>
+                                            <small class="text-muted">Async/Await e Promises</small>
+                                        </td>
+                                        <td>
+                                            <i class="bi bi-chat-fill text-success"></i> 892
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="live.html" class="btn btn-outline-primary">
+                                                    <i class="bi bi-eye"></i> Ver
+                                                </a>
+                                                <button class="btn btn-outline-danger">
+                                                    <i class="bi bi-stop-circle"></i> Parar
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Live 3 -->
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-warning text-dark rounded-pill">
+                                                <i class="bi bi-clock"></i> Agendada
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>React Hooks na Prática</strong><br>
+                                            <small class="text-muted">useState, useEffect e mais</small>
+                                        </td>
+                                        <td>-</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-outline-primary">
+                                                    <i class="bi bi-pencil"></i> Editar
+                                                </button>
+                                                <button class="btn btn-outline-danger">
+                                                    <i class="bi bi-trash"></i> Excluir
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Live 4 -->
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-secondary rounded-pill">
+                                                <i class="bi bi-check-circle"></i> Finalizada
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>CSS Grid Layout</strong><br>
+                                            <small class="text-muted">Layouts modernos</small>
+                                        </td>
+                                        <td>
+                                            <i class="bi bi-chat-fill text-muted"></i> 1.5K
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-outline-primary">
+                                                    <i class="bi bi-bar-chart"></i> Stats
+                                                </button>
+                                                <button class="btn btn-outline-secondary">
+                                                    <i class="bi bi-archive"></i> Arquivar
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Live 5 -->
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-secondary rounded-pill">
+                                                <i class="bi bi-check-circle"></i> Finalizada
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>TypeScript para Iniciantes</strong><br>
+                                            <small class="text-muted">Tipos e Interfaces</small>
+                                        </td>
+                                        <td>
+                                            <i class="bi bi-chat-fill text-muted"></i> 987
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-outline-primary">
+                                                    <i class="bi bi-bar-chart"></i> Stats
+                                                </button>
+                                                <button class="btn btn-outline-secondary">
+                                                    <i class="bi bi-archive"></i> Arquivar
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do card com paginação -->
+                    <div class="card-footer bg-white">
+                        <nav>
+                            <!-- pagination cria lista de páginas
+                                 pagination-sm = tamanho pequeno
+                                 justify-content-end = alinhamento à direita -->
+                            <ul class="pagination pagination-sm mb-0 justify-content-end">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Próximo</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <!-- bg-dark + text-white = rodapé escuro -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Live Insights System</p>
+        </div>
+    </footer>
+
+    <!-- Importa o bundle JS do Bootstrap (inclui Popper.js e componentes JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

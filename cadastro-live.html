@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Nova Live - Live Insights</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            padding-top: 70px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .form-card {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .preview-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index-bootstrap.html">
+                <i class="bi bi-camera-video-fill"></i> Live Insights
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index-bootstrap.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cadastro-live.html">Nova Live</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="container py-5">
+        
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold">
+                <i class="bi bi-plus-circle text-primary"></i>
+                Cadastrar Nova Live
+            </h1>
+            <p class="lead text-muted">Preencha as informações abaixo para criar sua transmissão</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <!-- Coluna do formulário -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm form-card">
+                    <div class="card-body p-4">
+                        
+                        <!-- 
+                            FORMULÁRIO BOOTSTRAP
+                            - Validação nativa do HTML5
+                            - Classes do Bootstrap para estilização
+                        -->
+                        <form id="liveForm" class="needs-validation" novalidate>
+                            
+                            <!-- 
+                                FORM FLOATING
+                                - Labels flutuantes (material design style)
+                                - Melhora UX quando usuário digita
+                            -->
+                            <div class="row g-3">
+                                
+                                <!-- Título da Live -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="titulo" 
+                                            placeholder="Título da Live"
+                                            required
+                                        >
+                                        <label for="titulo">
+                                            <i class="bi bi-fonts"></i> Título da Live *
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Por favor, informe o título da live.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Descrição -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea 
+                                            class="form-control" 
+                                            id="descricao" 
+                                            placeholder="Descrição"
+                                            style="height: 120px"
+                                            required
+                                        ></textarea>
+                                        <label for="descricao">
+                                            <i class="bi bi-card-text"></i> Descrição *
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Por favor, informe uma descrição.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- ID da live -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input 
+                                            type="url" 
+                                            class="form-control" 
+                                            id="id-live" 
+                                            placeholder="ID da live"
+                                        >
+                                        <label for="id-live">
+                                            <i class="bi bi-person-badge"></i> ID da live
+                                        </label>
+                                        <small class="form-text text-muted">
+                                            Ex: QfWnYlhJRhc
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tags -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="tags" 
+                                            placeholder="Tags"
+                                        >
+                                        <label for="tags">
+                                            <i class="bi bi-tags"></i> Tags (opcional)
+                                        </label>
+                                        <small class="form-text text-muted">
+                                            Separe por vírgulas: javascript, tutorial, programação
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Botões de Ação -->
+                                <div class="col-12 mt-4">
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <a href="dashboard.html" class="btn btn-outline-secondary btn-lg">
+                                            <i class="bi bi-x-circle"></i> Cancelar
+                                        </a>
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="bi bi-check-circle"></i> Criar Live
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Live Insights System</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script de Validação -->
+    <script>
+        // VALIDAÇÃO DE FORMULÁRIO BOOTSTRAP
+        // Ativa a validação nativa do Bootstrap
+        (function () {
+            'use strict'
+            
+            const form = document.querySelector('.needs-validation')
+            
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                
+                form.classList.add('was-validated')
+                
+                // Se válido, mostra mensagem de sucesso
+                if (form.checkValidity()) {
+                    event.preventDefault()
+                    
+                    // MODAL BOOTSTRAP (criado dinamicamente)
+                    const modalHTML = `
+                        <div class="modal fade" id="successModal" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header bg-success text-white">
+                                        <h5 class="modal-title">
+                                            <i class="bi bi-check-circle"></i> Sucesso!
+                                        </h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body text-center py-4">
+                                        <i class="bi bi-broadcast text-success" style="font-size: 4rem;"></i>
+                                        <h4 class="mt-3">Live Criada com Sucesso!</h4>
+                                        <p class="text-muted">Sua live foi agendada e estará disponível no horário programado.</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <a href="dashboard.html" class="btn btn-primary">
+                                            <i class="bi bi-speedometer2"></i> Ir para Dashboard
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                    
+                    document.body.insertAdjacentHTML('beforeend', modalHTML)
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'))
+                    successModal.show()
+                }
+            }, false)
+        })()
+    </script>
+    
+</body>
+</html>
